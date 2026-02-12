@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mall Dashboard</title>
+</head>
+<body>
+
+<h1>Mall Crowd Monitoring Dashboard</h1>
+
+<h2>Currently Inside: <span id="inside">0</span></h2>
+<h2>Total Entered: <span id="total_in">0</span></h2>
+<h2>Total Exited: <span id="total_out">0</span></h2>
+
+<hr>
+
+<img src="{{ url_for('video_feed') }}" width="800">
+
+<hr>
+
+<h3>Upload CCTV Video</h3>
+<form method="POST" action="/upload" enctype="multipart/form-data">
+    <input type="file" name="video">
+    <button type="submit">Upload</button>
+</form>
+
+<br>
+<a href="/logout">Logout</a>
+
+<script>
+function updateStats() {
+    fetch('/stats')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById("inside").innerText = data.inside;
+            document.getElementById("total_in").innerText = data.total_in;
+            document.getElementById("total_out").innerText = data.total_out;
+        });
+}
+
+setInterval(updateStats, 1000);
+</script>
+
+</body>
+</html>
